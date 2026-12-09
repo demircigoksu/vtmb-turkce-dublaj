@@ -1,0 +1,44 @@
+# Vampire: The Masquerade - Bloodlines Türkçe Dublaj
+
+Vampire: The Masquerade - Bloodlines (2004) için yapay zekâ ile hazırlanmış, gayriresmî Türkçe dublaj modu. Her karakter kendi orijinal sesinin tınısıyla Türkçe konuşur.
+
+## İçerik
+
+- 5.000'i aşkın diyalog satırı Türkçe seslendirildi.
+- Her karakterin sesi, oyundaki kendi kayıtlarından örnek alınarak klonlandı.
+- Satırın duygusu (öfke, korku, sevinç, fısıltı) orijinal kayıttan ölçülüp Türkçe söyleyişe taşındı.
+- Gülme, çığlık, nefes gibi sözsüz tepkiler orijinal kayıtta bırakıldı. Konuşmanın başındaki ve sonundaki tepkiler Türkçe satıra eklendi.
+- Her satır otomatik kalite kontrolünden geçti: yazıya dökme ile eksik ya da kesik söyleyiş, ses benzerliği, cinsiyet, doğallık ve konuşma hızı ölçüldü. İki denemede de bozuk çıkan az sayıdaki satır orijinal İngilizce sesinde bırakıldı.
+
+## Gereksinimler
+
+- Vampire: The Masquerade - Bloodlines (Steam ya da GOG)
+- **Unofficial Patch 11.5 ya da üzeri** (dublaj, Unofficial Patch'in ses klasörüne kurulur)
+- Türkçe altyazı için bir Türkçe metin yaması önerilir. Seslendirilen metin, Unofficial Patch Türkçe metniyle eşleştirildi.
+
+Bu paket Unofficial Patch dosyası içermez, yalnızca yeni Türkçe ses dosyalarını içerir. Unofficial Patch'i kendi sitesinden kurmanız gerekir.
+
+## Kurulum
+
+1. Arşivi herhangi bir klasöre açın.
+2. `KUR.bat` dosyasını çalıştırın. Oyun klasörünü Steam kütüphanelerinde kendisi bulur.
+3. Oyun klasörü bulunamazsa yolu elle verin:
+   `KUR.bat "D:\SteamLibrary\steamapps\common\Vampire The Masquerade - Bloodlines"`
+
+Kurucu, üzerine yazdığı Unofficial Patch ses dosyalarının yedeğini `Unofficial_Patch\_turkce_dublaj_yedek` klasörüne alır.
+
+## Kaldırma
+
+`KALDIR.bat` dosyasını çalıştırın. Yedeklenen dosyalar geri konur, eklenen Türkçe sesler silinir.
+
+## Nasıl yapıldı
+
+- Ses klonlama ve seslendirme: Chatterbox (çok dilli) ve ses dönüştürme
+- Duygu ölçümü: emotion2vec, gülme ve tepki tespiti: AudioSet sınıflandırıcısı
+- Kalite kontrolü: Whisper (yazıya dökme), wav2vec2 (cinsiyet), SQUIM (doğallık)
+
+Hazırlayan: Göksu Demirci, [goksudemirci.tech](https://goksudemirci.tech)
+
+## Yasal not
+
+Bu, ticari olmayan, gayriresmî bir hayran çalışmasıdır. Oyun, karakterler ve orijinal seslendirmeler hak sahiplerine aittir; bu mod onlarla bağlantılı değildir ve onlar tarafından onaylanmamıştır. Türkçe sesler yapay zekâ ile üretilmiştir ve orijinal seslendirme sanatçılarının kendi performansları değildir. Hak sahiplerinden ya da seslendirme sanatçılarından gelecek kaldırma talepleri hemen yerine getirilir.

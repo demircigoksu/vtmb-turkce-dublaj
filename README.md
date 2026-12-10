@@ -5,6 +5,7 @@ Vampire: The Masquerade - Bloodlines (2004) için yapay zekâ ile hazırlanmış
 ## İçerik
 
 - 5.000'i aşkın diyalog satırı Türkçe seslendirildi.
+- Oyunun ilk cümlesi olan açılış sahnesindeki yaratıcı fısıltısı da Türkçe (v1.0.2).
 - Her karakterin sesi, oyundaki kendi kayıtlarından örnek alınarak klonlandı.
 - Satırın duygusu (öfke, korku, sevinç, fısıltı) orijinal kayıttan ölçülüp Türkçe söyleyişe taşındı.
 - Gülme, çığlık, nefes gibi sözsüz tepkiler orijinal kayıtta bırakıldı. Konuşmanın başındaki ve sonundaki tepkiler Türkçe satıra eklendi.
@@ -27,9 +28,19 @@ Bu paket Unofficial Patch dosyası içermez, yalnızca yeni Türkçe ses dosyala
 
 Kurucu, üzerine yazdığı Unofficial Patch ses dosyalarının yedeğini `Unofficial_Patch\_turkce_dublaj_yedek` klasörüne alır.
 
+## Güncelleme
+
+Yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürümü önce kaldırır, sonra yenisini kurar.
+
 ## Kaldırma
 
 `KALDIR.bat` dosyasını çalıştırın. Yedeklenen dosyalar geri konur, eklenen Türkçe sesler silinir.
+
+## Sürümler
+
+- **v1.0.2:** Oyunun ilk cümlesi (açılış sahnesinde yaratıcının fısıltısı, kadın ve erkek yaratıcı için) Türkçe seslendirildi. Kurucu ara sahne seslerini de kuruyor ve eski sürümü kendisi kaldırıp yenisini kuruyor.
+- **v1.0.1:** Nexus Mods için betiksiz paket.
+- **v1.0:** İlk sürüm.
 
 ## Nasıl yapıldı
 
@@ -37,7 +48,9 @@ Kurucu, üzerine yazdığı Unofficial Patch ses dosyalarının yedeğini `Unoff
 - Duygu ölçümü: emotion2vec, gülme ve tepki tespiti: AudioSet sınıflandırıcısı
 - Kalite kontrolü: Whisper (yazıya dökme), wav2vec2 (cinsiyet), SQUIM (doğallık)
 
-Hazırlayan: Göksu Demirci, [goksudemirci.tech](https://goksudemirci.tech)
+Hazırlayan: Göksu Demirci. Proje sayfası ve diğer çalışmalar: [goksudemirci.tech](https://goksudemirci.tech)
+
+Diğer indirme yerleri: [Nexus Mods](https://www.nexusmods.com/vampirebloodlines/mods/462) ve [ModDB](https://www.moddb.com/downloads/turkish-ai-voice-dub-turkce-dublaj)
 
 ## Yasal not
 

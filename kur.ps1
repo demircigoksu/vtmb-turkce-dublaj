@@ -1,4 +1,4 @@
-# Vampire: The Masquerade - Bloodlines Turkce Dublaj kurucu (v1.0.2)
+# Vampire: The Masquerade - Bloodlines Turkce Dublaj kurucu (v1.0.3)
 # Kullanim: KUR.bat (oyun klasorunu kendisi bulur) ya da: powershell -File kur.ps1 [-Oyun "D:\...\Vampire The Masquerade - Bloodlines"] [-Kaldir]
 # v1.0.2: "sinematik" klasoru (ara sahne sesleri) de kurulur. Eski surum kuruluysa once o kaldirilir, sonra yenisi kurulur.
 param([string]$Oyun = "", [switch]$Kaldir)

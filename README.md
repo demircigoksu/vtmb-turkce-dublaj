@@ -20,7 +20,18 @@ Vampire: The Masquerade - Bloodlines (2004) için yapay zekâ ile hazırlanmış
 
 Bu paket Unofficial Patch dosyası içermez, yalnızca yeni Türkçe ses dosyalarını içerir. Unofficial Patch'i kendi sitesinden kurmanız gerekir.
 
-## Kurulum
+## Tek dosyayla kurulum (önerilen)
+
+[Sürümler](https://github.com/demircigoksu/vtmb-turkce-dublaj/releases/latest) sayfasından `VTMB_Turkce_Kurulum.exe` dosyasını indirip çalıştırın. Temiz bir oyun kurulumuna her şeyi sırasıyla kurar, biten her adımın kutusu yeşil tik olur:
+
+1. **Unofficial Patch:** İndirme sayfasını açar. Kurulum dosyası İndirilenler klasörüne inince kendiliğinden başlatır.
+2. **Türkçe yama ve fontlar:** İndirme sayfasını açar ya da elinizdeki arşivi seçmenizi ister. Arşivi açıp oyuna kurar, içindeki fontları yönetici izni istemeden yükler. Kurulan yama, dublajın seslendirildiği Türkçe yamayla dosya imzasından karşılaştırılır: birebir aynıysa yeşil tik, farklı bir sürümse sarı tik ve uyarı çıkar (farklı sürümde bazı altyazılar sesle birebir tutmayabilir).
+3. **DXVK (isteğe bağlı):** Yeni ekran kartlarında takılma ve çökmeleri azaltır, resmî GitHub sürümünden indirilir.
+4. **Türkçe dublaj:** En son kurulur. Paketi bu depodan indirir ve kurar.
+
+Her adım üzerine yazdığı dosyaları yedekler ve **Geri al** ile kaldırılabilir. Unofficial Patch ve Türkçe yama kendi yazarlarına ait olduğu için kurucunun içinde dağıtılmaz, kendi sayfalarından indirilir. Kurucu Windows'ta çalışır, kaynak kodu `kurulum` klasöründedir.
+
+## Elle kurulum
 
 1. Arşivi herhangi bir klasöre açın.
 2. `KUR.bat` dosyasını çalıştırın. Oyun klasörünü Steam kütüphanelerinde kendisi bulur.
@@ -39,6 +50,7 @@ Yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürü
 
 ## Sürümler
 
+- **v1.0.4:** Tek dosyalık kurulum sihirbazı (`VTMB_Turkce_Kurulum.exe`): Unofficial Patch, Türkçe yama ve fontlar, isteğe bağlı DXVK ve dublajı sırasıyla kurar, kurulan Türkçe yamanın dublajla uyumunu denetler. Ses dosyaları v1.0.3 ile aynıdır.
 - **v1.0.3:** Rakam geçen 74 satır (yıllar, fiyatlar, saatler, kodlar, yüzdeler) yeniden seslendirildi. Rakamlar artık Türkçe okunuşuyla söyleniyor.
 - **v1.0.2:** Oyunun ilk cümlesi (açılış sahnesinde yaratıcının fısıltısı, kadın ve erkek yaratıcı için) Türkçe seslendirildi. Kurucu ara sahne seslerini de kuruyor ve eski sürümü kendisi kaldırıp yenisini kuruyor.
 - **v1.0.1:** Nexus Mods için betiksiz paket.

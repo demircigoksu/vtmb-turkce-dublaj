@@ -68,6 +68,10 @@ Aynı yöntemle hazırlanan diğer dublaj: [Black Mesa Türkçe Dublaj](https://
 
 Diğer indirme yerleri: [Nexus Mods](https://www.nexusmods.com/vampirebloodlines/mods/462) ve [ModDB](https://www.moddb.com/downloads/turkish-ai-voice-dub-turkce-dublaj)
 
+## Lisans ve izinler
+
+Kişisel kullanım, dublajlı oynanış videosu ve link paylaşımı serbesttir. Dosyalar yazılı izin olmadan başka bir siteye ya da atölyeye yüklenemez, satılamaz, başka bir pakete eklenemez ve yapay zekâ eğitiminde kullanılamaz. Bu kural önceki sürümler için de geçerlidir. Ayrıntılar [LICENSE](LICENSE) dosyasındadır.
+
 ## Yasal not
 
 Bu, ticari olmayan, gayriresmî bir hayran çalışmasıdır. Oyun, karakterler ve orijinal seslendirmeler hak sahiplerine aittir; bu mod onlarla bağlantılı değildir ve onlar tarafından onaylanmamıştır. Türkçe sesler yapay zekâ ile üretilmiştir ve orijinal seslendirme sanatçılarının kendi performansları değildir. Hak sahiplerinden ya da seslendirme sanatçılarından gelecek kaldırma talepleri hemen yerine getirilir.

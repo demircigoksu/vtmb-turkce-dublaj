@@ -1,4 +1,4 @@
-# Vampire: The Masquerade - Bloodlines Turkce Dublaj kurucu (v1.0.3)
+# Vampire: The Masquerade - Bloodlines Turkce Dublaj kurucu (v1.1.0)
 # Kullanim: KUR.bat (oyun klasorunu kendisi bulur) ya da: powershell -File kur.ps1 [-Oyun "D:\...\Vampire The Masquerade - Bloodlines"] [-Kaldir]
 # v1.0.2: "sinematik" klasoru (ara sahne sesleri) de kurulur. Eski surum kuruluysa once o kaldirilir, sonra yenisi kurulur.
 param([string]$Oyun = "", [switch]$Kaldir)
@@ -35,6 +35,7 @@ if (-not $Oyun -or -not (Test-Path (Join-Path $Oyun "Unofficial_Patch"))) {
 $UP = Join-Path $Oyun "Unofficial_Patch"
 $Yedek = Join-Path $UP "_turkce_dublaj_yedek"
 $Kayit = Join-Path $UP "_turkce_dublaj_kurulum.txt"
+$SurumDosya = Join-Path $UP "_turkce_dublaj_surum.txt"   # v1.1.0: kurulum programi guncellemeyi bununla anlar
 
 function Kaldir-Hepsi {
     # kayit satiri: "sound\..." (v1.0.2) ya da eski surumde dlg klasorune gore goreli yol (v1.0 / v1.0.1)
@@ -49,7 +50,7 @@ function Kaldir-Hepsi {
         if (Test-Path $y) { Copy-Item $y $h -Force } else { Remove-Item $h -Force -ErrorAction SilentlyContinue }
         $n++
     }
-    Remove-Item $Kayit -Force; Remove-Item $Yedek -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item $Kayit -Force; Remove-Item $SurumDosya -Force -ErrorAction SilentlyContinue; Remove-Item $Yedek -Recurse -Force -ErrorAction SilentlyContinue
     return $n
 }
 
@@ -82,5 +83,6 @@ foreach ($k in $Kokler.Keys) {
     }
 }
 [IO.File]::WriteAllLines($Kayit, $liste, (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText($SurumDosya, "1.1.0", (New-Object Text.UTF8Encoding $false))
 Write-Host "$i Turkce ses kuruldu. Ustune yazilan dosyalarin yedegi: Unofficial_Patch\_turkce_dublaj_yedek" -ForegroundColor Green
 Write-Host "Kaldirmak icin KALDIR.bat"

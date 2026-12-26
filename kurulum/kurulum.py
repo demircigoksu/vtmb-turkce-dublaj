@@ -5,10 +5,10 @@
 import ctypes, hashlib, json, os, queue, re, shutil, subprocess, sys, tarfile, tempfile, threading, time, urllib.request, webbrowser, zipfile, winreg
 from pathlib import Path
 
-SURUM = "1.0.4"
+SURUM = "1.1.0"
 UA = {"User-Agent": "VTMB-Turkce-Kurulum/" + SURUM}
 UP_SAYFA = "https://www.moddb.com/mods/vtmb-unofficial-patch/downloads"
-TR_SAYFA = "https://www.nexusmods.com/vampirebloodlines/mods/80?tab=translations"
+TR_SAYFA = "https://www.nexusmods.com/vampirebloodlines/mods/357?tab=files"
 DXVK_API = "https://api.github.com/repos/doitsujin/dxvk/releases/latest"
 DUBLAJ_API = "https://api.github.com/repos/demircigoksu/vtmb-turkce-dublaj/releases"
 PROJE = "https://github.com/demircigoksu/vtmb-turkce-dublaj"
@@ -76,6 +76,27 @@ def dublaj_durum(oyun):
     k = Path(oyun) / "Unofficial_Patch" / "_turkce_dublaj_kurulum.txt"
     if not k.exists(): return 0
     return sum(1 for s in k.read_text(encoding="utf-8", errors="ignore").splitlines() if s.strip())
+
+def surum_no(x):
+    return tuple(int(p) for p in re.findall(r"\d+", x or "")[:3])
+
+def dublaj_surum(oyun):
+    """kurulu dublajin surumu; v1.1.0'dan once surum yazilmiyordu, o zaman None"""
+    p = Path(oyun) / "Unofficial_Patch" / "_turkce_dublaj_surum.txt"
+    try: return p.read_text(encoding="utf-8-sig").strip() or None
+    except OSError: return None
+
+def yeni_surumler():
+    """GitHub'daki en yeni dublaj paketi ve kurulum programi surumu"""
+    rels = json.load(urllib.request.urlopen(urllib.request.Request(DUBLAJ_API, headers=UA), timeout=15))
+    ses = []; exe = []
+    for r in rels:
+        if r.get("draft") or r.get("prerelease"): continue
+        for x in r["assets"]:
+            m = re.fullmatch(r"VTMB_Turkce_Dublaj_v([\d.]+)\.zip", x["name"])
+            if m: ses.append(m.group(1))
+            if x["name"] == "VTMB_Turkce_Kurulum.exe": exe.append(r["tag_name"].lstrip("v"))
+    return {"dublaj": max(ses, key=surum_no, default=None), "program": max(exe, key=surum_no, default=None)}
 
 def yedekle_kopyala(kaynak, hedef, yedek_dizin, kayit):
     """kaynak dosyayi hedefe kopyalar, hedefte varsa once yedek_dizine alir, kayda goreli yolu yazar"""
@@ -212,7 +233,7 @@ def dublaj_kaldir(oyun):
         if y.exists(): shutil.copy2(y, h)
         elif h.exists(): h.unlink()
         n += 1
-    kayit.unlink(); shutil.rmtree(yedek, ignore_errors=True)
+    kayit.unlink(); shutil.rmtree(yedek, ignore_errors=True); (up / "_turkce_dublaj_surum.txt").unlink(missing_ok=True)
     return n
 
 def dublaj_kur(oyun, zip_yolu, log, ilerleme):
@@ -238,7 +259,9 @@ def dublaj_kur(oyun, zip_yolu, log, ilerleme):
             liste.append(g)
             if n % 200 == 0: ilerleme(n / len(ogeler))
     (up / "_turkce_dublaj_kurulum.txt").write_text("\n".join(liste), encoding="utf-8")
-    log(f"{len(liste)} Türkçe ses kuruldu.")
+    m = re.search(r"_v([\d.]+?)(?:_Nexus)?\.zip$", Path(zip_yolu).name)
+    if m: (up / "_turkce_dublaj_surum.txt").write_text(m.group(1), encoding="utf-8")
+    log(f"{len(liste)} Türkçe ses kuruldu" + (f", dublaj sürümü {m.group(1)}." if m else "."))
     return len(liste)
 
 def dublaj_zip_bul_ya_da_indir(log, ilerleme):
@@ -281,7 +304,12 @@ class Uygulama(tk.Tk):
         super().__init__()
         self.title(f"VtMB Türkçe kurulum {SURUM}"); self.olcek = self.winfo_fpixels("1i") / 96
         self.tema = "koyu"; self.oyun = oyun_bul(); self.k = queue.Queue(); self.mesgul = False; self.iptal = threading.Event()
-        self.satir = {}; self.kur_arayuz(); self.yenile(); self.after(100, self.kuyruk)
+        self.yeni = {}; self.satir = {}; self.kur_arayuz(); self.yenile(); self.after(100, self.kuyruk)
+        threading.Thread(target=self.guncelleme_bak, daemon=True).start()
+
+    def guncelleme_bak(self):
+        try: self.k.put(("surum", yeni_surumler()))
+        except Exception: pass                                  # internet yoksa sessizce gec
 
     # ---- yerlesim
     def kur_arayuz(self):
@@ -360,7 +388,9 @@ class Uygulama(tk.Tk):
         elif (o / "d3d9.dll").exists(): self.isaretle("dx", None, "Oyunda zaten bir d3d9.dll var (ReShade ya da DXVK). Kurarsanız eskisi yedeklenip değiştirilir.", True)
         else: self.isaretle("dx", None, self.satir["dx"]["acik"], True)
         n = dublaj_durum(o)
-        if n: self.isaretle("db", "tamam", f"Kurulu, {n} Türkçe ses.", True, geri=True, dugme="Yeniden kur")
+        ks = dublaj_surum(o); ys = self.yeni.get("dublaj")
+        if n and ys and surum_no(ys) > surum_no(ks): self.isaretle("db", "uyari", f"Güncelleme var: dublaj {ys}. Kurulu olan: {ks or 'eski sürüm'}, {n} ses.", True, geri=True, dugme="Güncelle")
+        elif n: self.isaretle("db", "tamam", f"Kurulu, {n} Türkçe ses" + (f", sürüm {ks}." if ks else "."), True, geri=True, dugme="Yeniden kur")
         else: self.isaretle("db", None, self.satir["db"]["acik"] if td else "Önce Türkçe yamayı kurun.", bool(td))
 
     def gozat(self):
@@ -378,6 +408,10 @@ class Uygulama(tk.Tk):
                 tur, v = self.k.get_nowait()
                 if tur == "log": self.kayit.insert("end", v + "\n"); self.kayit.see("end")
                 elif tur == "ilerle": self.cubuk["value"] = v
+                elif tur == "surum":
+                    self.yeni = v; self.yenile()
+                    if surum_no(v.get("program")) > surum_no(SURUM):
+                        self.kayit.insert("end", f"Bu kurulum programının yeni sürümü var: {v['program']} (sizdeki {SURUM}). Proje sayfası düğmesinden indirebilirsiniz.\n"); self.kayit.see("end")
                 elif tur in ("bitti", "hata"):
                     self.mesgul = False; self.cubuk["value"] = 0; self.yenile()
                     if tur == "hata": self.kayit.insert("end", "HATA: " + v + "\n"); self.kayit.see("end"); messagebox.showerror("Kurulum", v)

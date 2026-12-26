@@ -42,7 +42,7 @@ Kurucu, üzerine yazdığı Unofficial Patch ses dosyalarının yedeğini `Unoff
 
 ## Güncelleme
 
-Yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürümü önce kaldırır, sonra yenisini kurar.
+Kurulum programıyla kurduysanız yeni `VTMB_Turkce_Kurulum.exe` dosyasını indirip açın ve dublaj satırındaki **Güncelle** düğmesine basın. Elle kurduysanız yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürümü önce kaldırır, sonra yenisini kurar.
 
 ## Kaldırma
 
@@ -50,6 +50,7 @@ Yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürü
 
 ## Sürümler
 
+- **v1.1.0:** 3.927 satır yeni bir ses yöntemiyle baştan seslendirildi. Sesler karakterlerin orijinaline daha çok benziyor ve Türkçe söyleyiş daha doğal. Yeni hali daha iyi olmayan satırlarda önceki ses korundu. Kurulum programı yeni sürüm çıktığında "Güncelle" düğmesi gösteriyor ve Türkçe yama düğmesi doğru sayfayı açıyor.
 - **v1.0.4:** Tek dosyalık kurulum sihirbazı (`VTMB_Turkce_Kurulum.exe`): Unofficial Patch, Türkçe yama ve fontlar, isteğe bağlı DXVK ve dublajı sırasıyla kurar, kurulan Türkçe yamanın dublajla uyumunu denetler. Ses dosyaları v1.0.3 ile aynıdır.
 - **v1.0.3:** Rakam geçen 74 satır (yıllar, fiyatlar, saatler, kodlar, yüzdeler) yeniden seslendirildi. Rakamlar artık Türkçe okunuşuyla söyleniyor.
 - **v1.0.2:** Oyunun ilk cümlesi (açılış sahnesinde yaratıcının fısıltısı, kadın ve erkek yaratıcı için) Türkçe seslendirildi. Kurucu ara sahne seslerini de kuruyor ve eski sürümü kendisi kaldırıp yenisini kuruyor.
@@ -58,7 +59,7 @@ Yeni sürümü indirip `KUR.bat` dosyasını çalıştırın. Kurucu eski sürü
 
 ## Nasıl yapıldı
 
-- Ses klonlama ve seslendirme: Chatterbox (çok dilli) ve ses dönüştürme
+- Ses klonlama ve seslendirme: VoxCPM2 (v1.1.0'dan itibaren), Chatterbox (çok dilli) ve ses dönüştürme
 - Duygu ölçümü: emotion2vec, gülme ve tepki tespiti: AudioSet sınıflandırıcısı
 - Kalite kontrolü: Whisper (yazıya dökme), wav2vec2 (cinsiyet), SQUIM (doğallık)
 
